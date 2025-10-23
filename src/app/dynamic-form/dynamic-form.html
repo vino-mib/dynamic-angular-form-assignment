@@ -1,0 +1,67 @@
+<mat-card *ngIf="schema" class="dynamic-form">
+    <mat-card-title *ngIf="schema.title">{{ schema.title }}</mat-card-title>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-content">
+        <div *ngFor="let field of schema.fields" [hidden]="field.hidden">
+
+            <!-- TEXT INPUT -->
+            <mat-form-field appearance="outline" *ngIf="field.type === 'text'">
+                <mat-label>{{ field.label }}</mat-label>
+                <input matInput [formControlName]="field.name" [placeholder]="field.placeholder || ''"
+                    [readonly]="field.readonly" />
+                <mat-error *ngIf="getControl(field.name).invalid">{{ showError(field) }}</mat-error>
+            </mat-form-field>
+
+
+            <!-- TEXTAREA -->
+            <mat-form-field appearance="outline" *ngIf="field.type === 'textarea'">
+                <mat-label>{{ field.label }}</mat-label>
+                <textarea matInput [formControlName]="field.name" rows="3"></textarea>
+                <mat-error *ngIf="getControl(field.name).invalid">{{ showError(field) }}</mat-error>
+            </mat-form-field>
+
+
+            <!-- DATE PICKER -->
+            <mat-form-field appearance="outline" *ngIf="field.type === 'date'">
+                <mat-label>{{ field.label }}</mat-label>
+                <input matInput [matDatepicker]="picker" [formControlName]="field.name" />
+                <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+                <mat-error *ngIf="getControl(field.name).invalid">{{ showError(field) }}</mat-error>
+            </mat-form-field>
+
+
+
+            <!-- DROPDOWN -->
+            <mat-form-field appearance="outline" *ngIf="field.type === 'dropdown'">
+                <mat-label>{{ field.label }}</mat-label>
+                <mat-select [formControlName]="field.name">
+                    <mat-option *ngFor="let opt of field.options" [value]="opt">{{ opt }}</mat-option>
+                </mat-select>
+                <mat-error *ngIf="getControl(field.name).invalid">{{ showError(field) }}</mat-error>
+            </mat-form-field>
+
+
+            <!-- MULTISELECT -->
+            <mat-form-field appearance="outline" *ngIf="field.type === 'multiselect'">
+                <mat-label>{{ field.label }}</mat-label>
+                <mat-select [formControlName]="field.name" multiple>
+                    <mat-option *ngFor="let opt of field.options" [value]="opt">{{ opt }}</mat-option>
+                </mat-select>
+            </mat-form-field>
+
+
+            <!-- CHECKBOX -->
+            <mat-checkbox *ngIf="field.type === 'checkbox'" [formControlName]="field.name">
+                {{ field.label }}
+            </mat-checkbox>
+
+
+        </div>
+
+
+        <div class="actions">
+            <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">Submit</button>
+        </div>
+    </form>
+</mat-card>
